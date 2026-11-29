@@ -1,3 +1,36 @@
+<<<<<<< HEAD
+"""Reusable response schemas for the RouteRanker API foundation."""
+
+from __future__ import annotations
+
+from typing import Any, Literal
+
+from pydantic import BaseModel
+
+
+class HealthResponse(BaseModel):
+    """Liveness response. No artifact or dataset access is performed."""
+
+    status: Literal["ok"]
+    service: str
+    version: str
+
+
+class ReadinessResponse(BaseModel):
+    """Foundation readiness response."""
+
+    status: Literal["ready"]
+    service: str
+    version: str
+    checks: dict[str, bool]
+
+
+class ErrorResponse(BaseModel):
+    """Standard structured API error envelope."""
+
+    detail: str | list[dict[str, Any]] | dict[str, Any]
+    code: str
+=======
 """Common Pydantic Schemas and Base Models for RouteRanker.
 
 Includes pagination containers, health statuses, and compatibility base models.
@@ -103,3 +136,4 @@ class StatusResponse(BaseModel):
     raw_files_found: int = 0
     processed_tables: List[str] = []
 
+>>>>>>> origin/kishore

@@ -1,3 +1,57 @@
+<<<<<<< HEAD
+# Virtual environments
+.venv/
+**/.venv/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build and distribution outputs
+build/
+dist/
+*.egg-info/
+.eggs/
+.vite/
+coverage.xml
+htmlcov/
+.coverage
+.coverage.*
+*.tsbuildinfo
+next-env.d.ts
+
+# Node / frontend build artifacts
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+out/
+**/out/
+
+# Generated runtime data (regenerable; do not publish)
+backend/data/operational/ridership/latest_cache.json
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+
+# Internal-only for initial public release (do not delete locally)
+archive/
+docs/ROUTERANKER_FINAL_BACKEND_READINESS.md
+
+# Local logs
+logs/
+*.log
+=======
 # Python environments and generated artifacts
 .venv/
 venv/
@@ -20,3 +74,4 @@ frontend/.npm-cache/
 .idea/
 Thumbs.db
 Desktop.ini
+>>>>>>> origin/kishore

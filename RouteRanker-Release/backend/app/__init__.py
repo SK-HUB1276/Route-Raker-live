@@ -1,2 +1,0 @@
-"""RouteRanker Backend Application Package."""
-
