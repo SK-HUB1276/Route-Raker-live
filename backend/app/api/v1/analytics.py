@@ -81,7 +81,7 @@ def get_analytics_service(settings: Settings = Depends(get_settings)) -> Analyti
     try:
         return build_analytics_service(settings)
     except AnalyticsConfigurationError as exc:
-        logger.warning("Historical analytics configuration is invalid")
+        logger.exception("Historical analytics configuration is invalid")
         raise HTTPException(
             status_code=503,
             detail={
