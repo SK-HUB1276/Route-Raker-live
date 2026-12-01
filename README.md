@@ -158,12 +158,12 @@ flowchart TD
 | Item | Verified value / rule |
 |---|---|
 | Selected model | `p2_rf_demand` |
-| Feature contract | `demand_features_p2` ΓÇö exactly 12 features, exact order preserved |
+| Feature contract | `demand_features_p2` — exactly 12 features, exact order preserved |
 | Forecast horizon | `1` day ahead |
 | Frozen evidence end | `2026-07-31` |
 | Prediction floor | Applied outside loaded pipeline as nonnegative floor (`max(prediction, 0.0)`) when prediction is authorized |
 | Withholding | Unsupported routes, missing required history, or invalid/out-of-coverage requests are withheld/rejected per contract |
-| Live telemetry as model input | **False** ΓÇö no Bus Tracker/GPS data enters model features |
+| Live telemetry as model input | **False** — no Bus Tracker/GPS data enters model features |
 
 **Exact 12-feature order:**
 
@@ -335,36 +335,36 @@ The backend exposes canonical routes under `/api/v1`. Root `/health` and `/healt
 
 ```text
 D:\RouteRanker-App
-Γö£ΓöÇΓöÇ backend/
-Γöé   Γö£ΓöÇΓöÇ app/
-Γöé   Γöé   Γö£ΓöÇΓöÇ api/v1/                 # Route handlers (analytics, eda, forecast, live, replay, etc.)
-Γöé   Γöé   Γö£ΓöÇΓöÇ core/                   # Settings/config
-Γöé   Γöé   Γö£ΓöÇΓöÇ schemas/                # Strict Pydantic response/request schemas
-Γöé   Γöé   Γö£ΓöÇΓöÇ services/               # Domain logic, connectors, repositories, model/eval services
-Γöé   Γöé   ΓööΓöÇΓöÇ main.py                 # FastAPI app factory / app instance
-Γöé   Γö£ΓöÇΓöÇ data/operational/ridership/ # App-local runtime cache (generated; not source evidence)
-Γöé   Γö£ΓöÇΓöÇ tests/                      # API/service/unit/regression tests
-Γöé   Γö£ΓöÇΓöÇ README.md
-Γöé   ΓööΓöÇΓöÇ requirements.txt
-Γö£ΓöÇΓöÇ docs/                           # Backend audits, reports, handoff/spec docs
-Γö£ΓöÇΓöÇ frontend/
-Γöé   Γö£ΓöÇΓöÇ app/                        # Next.js App Router pages + server proxy route
-Γöé   Γö£ΓöÇΓöÇ components/                 # Dashboard shell, module components, charts, UI primitives
-Γöé   Γö£ΓöÇΓöÇ lib/                        # Client/hooks/types/format/navigation utilities
-Γöé   Γö£ΓöÇΓöÇ .gitignore
-Γöé   Γö£ΓöÇΓöÇ components.json
-Γöé   Γö£ΓöÇΓöÇ next.config.mjs
-Γöé   Γö£ΓöÇΓöÇ package.json
-Γöé   Γö£ΓöÇΓöÇ pnpm-lock.yaml
-Γöé   Γö£ΓöÇΓöÇ pnpm-workspace.yaml
-Γöé   Γö£ΓöÇΓöÇ postcss.config.mjs
-Γöé   ΓööΓöÇΓöÇ tsconfig.json
-Γö£ΓöÇΓöÇ archive/
-Γöé   Γö£ΓöÇΓöÇ development-notes/          # Archived dev audits/specs/handoff notes
-Γöé   ΓööΓöÇΓöÇ phase-reports/              # Archived phase reports, diagnostics, and Phase 10 eval artifacts
-Γö£ΓöÇΓöÇ .env.example                    # Environment template (review before staging)
-Γö£ΓöÇΓöÇ .gitignore                      # Root ignore policy (review before staging)
-ΓööΓöÇΓöÇ README.md
+├── backend/
+│   ├── app/
+│   │   ├── api/v1/                 # Route handlers (analytics, eda, forecast, live, replay, etc.)
+│   │   ├── core/                   # Settings/config
+│   │   ├── schemas/                # Strict Pydantic response/request schemas
+│   │   ├── services/               # Domain logic, connectors, repositories, model/eval services
+│   │   └── main.py                 # FastAPI app factory / app instance
+│   ├── data/operational/ridership/ # App-local runtime cache (generated; not source evidence)
+│   ├── tests/                      # API/service/unit/regression tests
+│   ├── README.md
+│   └── requirements.txt
+├── docs/                           # Backend audits, reports, handoff/spec docs
+├── frontend/
+│   ├── app/                        # Next.js App Router pages + server proxy route
+│   ├── components/                 # Dashboard shell, module components, charts, UI primitives
+│   ├── lib/                        # Client/hooks/types/format/navigation utilities
+│   ├── .gitignore
+│   ├── components.json
+│   ├── next.config.mjs
+│   ├── package.json
+│   ├── pnpm-lock.yaml
+│   ├── pnpm-workspace.yaml
+│   ├── postcss.config.mjs
+│   └── tsconfig.json
+├── archive/
+│   ├── development-notes/          # Archived dev audits/specs/handoff notes
+│   └── phase-reports/              # Archived phase reports, diagnostics, and Phase 10 eval artifacts
+├── .env.example                    # Environment template (review before staging)
+├── .gitignore                      # Root ignore policy (review before staging)
+└── README.md
 ```
 
 > Note: `frontend/.next`, `frontend/node_modules`, `frontend/.env.local`, `backend/.venv`, `__pycache__`, and other generated/local files may exist on disk but are excluded/ignored and should not be staged as source.
@@ -484,7 +484,7 @@ $env:ROUTERANKER_FROZEN_EVIDENCE='1'
 - **Horizon:** one day ahead (`horizon=1`) only. No multi-day forecasting.
 - **Coverage boundary:** frozen evidence/model support is bounded by approved frozen coverage (`2024-08-01` through `2026-07-31`). Out-of-coverage requests are rejected/withheld as specified by API contracts.
 - **Post-freeze data is not approved for forecast serving.** Phase 10 post-freeze evaluation showed degradation (MAE 599.01, RMSE 976.40, WAPE 11.349%, 70 scored / 55 withheld) and did **not** demonstrate safety for extended coverage. Do **not** extend forecast coverage beyond `2026-07-31`.
-- **Withheld predictions are normal.** A withheld forecast is an explicit, truthful stateΓÇönot a failure to be hidden.
+- **Withheld predictions are normal.** A withheld forecast is an explicit, truthful state—not a failure to be hidden.
 
 ### Replay/scenario limits
 

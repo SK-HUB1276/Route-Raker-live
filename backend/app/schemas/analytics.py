@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Any, Dict, List, Literal, Optional
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -247,9 +247,9 @@ class DataQualityResponse(AnalyticsModel):
     source_hash: str = Field(min_length=64, max_length=64)
 
 
-# Compatibility schemas retained for legacy GTFS analytics modules.
+# Legacy compatibility schemas retained for existing analytics endpoints and tests.
 class FrequencyItem(BaseModel):
-    """Route frequency and schedule headway metrics."""
+    """Route frequency and schedule headway metrics (legacy compatibility)."""
 
     route_id: str
     route_short_name: str
@@ -262,15 +262,14 @@ class FrequencyItem(BaseModel):
     off_peak_trips: int = 0
     night_trips: int = 0
     high_frequency_flag: int = 0
-
     trip_count: int = 0
-    avg_headway_minutes: Optional[float] = None
-    min_headway_minutes: Optional[float] = None
-    max_headway_minutes: Optional[float] = None
-    first_departure: Optional[str] = None
-    last_departure: Optional[str] = None
-    service_span_hours: Optional[float] = None
-    trips_per_hour: Optional[float] = None
+    avg_headway_minutes: float | None = None
+    min_headway_minutes: float | None = None
+    max_headway_minutes: float | None = None
+    first_departure: str | None = None
+    last_departure: str | None = None
+    service_span_hours: float | None = None
+    trips_per_hour: float | None = None
 
     def __init__(self, **data: Any) -> None:
         if "total_trips" in data and "trip_count" not in data:
@@ -281,7 +280,7 @@ class FrequencyItem(BaseModel):
 
 
 class HourlyTripVolume(BaseModel):
-    """Network-wide trip count in each 1-hour interval."""
+    """Network-wide trip count in each 1-hour interval (legacy compatibility)."""
 
     hour_label: str
     hour_int: int
@@ -290,10 +289,10 @@ class HourlyTripVolume(BaseModel):
 
 
 class ServiceStats(BaseModel):
-    """Service calendar summary."""
+    """Service calendar summary (legacy compatibility)."""
 
     service_id: str
-    days: List[str] = []
+    days: list[str] = []
     trip_count: int = 0
     route_count: int = 0
     start_date: str = "20240501"
@@ -301,7 +300,7 @@ class ServiceStats(BaseModel):
 
 
 class ServiceSpanAnalyticsResponse(list):
-    """List-like response with network span attributes for legacy clients."""
+    """List-compatible service span response with legacy attributes."""
 
     def __init__(
         self,
@@ -309,10 +308,10 @@ class ServiceSpanAnalyticsResponse(list):
         system_latest_departure: str = "23:59:00",
         avg_route_span_hours: float = 0.0,
         median_route_span_hours: float = 0.0,
-        span_histogram: Optional[Dict[str, int]] = None,
-        network_trips_by_hour: Optional[List[HourlyTripVolume]] = None,
-        service_stats: Optional[List[ServiceStats]] = None,
-        items: Optional[List[ServiceStats]] = None,
+        span_histogram: dict[str, int] | None = None,
+        network_trips_by_hour: list[HourlyTripVolume] | None = None,
+        service_stats: list[ServiceStats] | None = None,
+        items: list[ServiceStats] | None = None,
         **kwargs: Any,
     ) -> None:
         stats_list = items if items is not None else (service_stats or [])

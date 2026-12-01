@@ -50,26 +50,3 @@ docs/ROUTERANKER_FINAL_BACKEND_READINESS.md
 # Local logs
 logs/
 *.log
-
-# Python environments and generated files
-venv/
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-
-# Local datasets and model artifacts
-data/
-backend/data/
-
-# Frontend dependencies and build output
-frontend/node_modules/
-frontend/.next/
-frontend/out/
-frontend/dist/
-
-# IDE and operating system files
-.vscode/
-.idea/
-Thumbs.db
-Desktop.ini

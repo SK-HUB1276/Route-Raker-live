@@ -230,65 +230,6 @@ class Settings:
             "request_serving": True,
         }
 
-    # Compatibility aliases for legacy GTFS modules. These are read-only
-    # derived views and do not weaken the frozen integrity checks above.
-    @property
-    def DATA_RAW_DIR(self) -> Path:
-        return PROJECT_ROOT / "data" / "raw"
-
-    @property
-    def DATA_PROCESSED_DIR(self) -> Path:
-        return PROJECT_ROOT / "data" / "processed"
-
-    @property
-    def DATA_MODELS_DIR(self) -> Path:
-        return PROJECT_ROOT / "data" / "models"
-
-    @property
-    def GTFS_ZIP_PATH(self) -> Path:
-        return self.DATA_RAW_DIR / "mtc-gtfs.zip"
-
-    @property
-    def DUCKDB_PATH(self) -> Path:
-        return self.DATA_PROCESSED_DIR / "routeranker.duckdb"
-
-    @property
-    def SQLITE_PATH(self) -> Path:
-        return self.DATA_PROCESSED_DIR / "routeranker.db"
-
-    @property
-    def API_V1_PREFIX(self) -> str:
-        return DEFAULT_API_PREFIX
-
-    @property
-    def PROJECT_NAME(self) -> str:
-        return "RouteRanker API"
-
-    @property
-    def VERSION(self) -> str:
-        return self.version
-
-    @property
-    def DEBUG(self) -> bool:
-        return False
-
-    @property
-    def CORS_ORIGINS(self) -> tuple[str, ...]:
-        return self.cors_origins
-
-    @property
-    def DEFAULT_PAGE_SIZE(self) -> int:
-        return 50
-
-    @property
-    def MAX_PAGE_SIZE(self) -> int:
-        return 500
-
-    def ensure_directories(self) -> None:
-        """Legacy helper. Never create directories during config import."""
-        for path in (self.DATA_RAW_DIR, self.DATA_PROCESSED_DIR, self.DATA_MODELS_DIR):
-            path.mkdir(parents=True, exist_ok=True)
-
     @classmethod
     def from_environment(cls) -> "Settings":
         env_file_value = os.getenv("ROUTERANKER_ENV_FILE")
@@ -433,9 +374,3 @@ class Settings:
 def get_settings() -> Settings:
     """Return the process-wide foundation settings."""
     return Settings.from_environment()
-
-
-# Legacy compatibility singleton. It is derived from the same validated
-# environment-backed settings and performs no directory creation or artifact
-# access at import time.
-settings = get_settings()

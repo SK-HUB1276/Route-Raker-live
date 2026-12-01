@@ -126,7 +126,7 @@ Route-level metrics come only from `per_route_results.csv` and
 `validation_predictions.csv` and `test_predictions.csv`, filtered to
 `method="p2_rf_demand"`. Withheld rows preserve their exact reason and never
 become zero predictions. Matching split ranges are validation
-`2026-04-01`ΓÇô`2026-05-31` and test `2026-06-01`ΓÇô`2026-07-31`; demand-full ranges
+`2026-04-01`–`2026-05-31` and test `2026-06-01`–`2026-07-31`; demand-full ranges
 remain in provenance only.
 
 The evaluation repository verifies the training report SHA-256, each output
@@ -262,12 +262,12 @@ GET /api/v1/analytics/quality/report
 | `routes` | repeated route strings, e.g. `routes=1&routes=X9` | all observed routes | route and temporal endpoints; required for comparison |
 | `metric` | `total_rides`, `avg_daily_rides` | endpoint-specific | rankings, extremes, temporal, comparison |
 | `direction` | `asc`, `desc` | `desc` | ranking |
-| `limit` / `top` | `1`ΓÇô`200` | endpoint-specific | rankings/extremes use `limit`; peak periods and contribution accept `top` as an audit-compatible alias |
-| `min_observation_days` | `1`ΓÇô`730` | `1` for route summaries; `30` for ranking/extremes | routes, ranking, extremes |
+| `limit` / `top` | `1`–`200` | endpoint-specific | rankings/extremes use `limit`; peak periods and contribution accept `top` as an audit-compatible alias |
+| `min_observation_days` | `1`–`730` | `1` for route summaries; `30` for ranking/extremes | routes, ranking, extremes |
 | `granularity` | series: `day`, `week`, `month`; peaks: `day_of_week`, `week`, `month`, `weekday_weekend` | `day` / `day_of_week` | temporal and network series, peak periods, comparison |
 | `baseline_start_date`, `baseline_end_date` | inclusive ISO dates, must end before the current window | omitted | comparison |
 | `expected_routes_source` | `known_catalog`, `observed` | `known_catalog` | quality report |
-| `sample_limit` | `1`ΓÇô`200` | `20` | quality report |
+| `sample_limit` | `1`–`200` | `20` | quality report |
 
 `frozen_raw` and `p2_features` are limited to the frozen window
 `2024-08-01` through `2026-07-31`. `p2_features` reads the processed grid but only
@@ -463,13 +463,13 @@ only the fields that action requires:
 
 | Action | Required field | Behavior |
 |---|---|---|
-| `start` | ΓÇö | Move an idle or paused session to `playing`; restart a completed session at position 0. |
-| `pause` | ΓÇö | Move only a `playing` session to `paused`. |
-| `resume` | ΓÇö | Move only a `paused` session to `playing`. |
-| `reset` | ΓÇö | Return to `idle`, position 0. |
+| `start` | — | Move an idle or paused session to `playing`; restart a completed session at position 0. |
+| `pause` | — | Move only a `playing` session to `paused`. |
+| `resume` | — | Move only a `paused` session to `playing`. |
+| `reset` | — | Return to `idle`, position 0. |
 | `seek` | `date` | Set the position to an ISO date inside the session window; out-of-window dates return HTTP 422. Dates without observations remain valid missing dates. |
 | `speed` | `speed` | Set one of the five allowed speed values. |
-| `advance` | optional `steps` (`0`ΓÇô`10000`, default `1`) | While `playing`, move zero dates for `steps=0`, otherwise `max(1, ceil(steps * speed))` timeline dates; reaching the last date sets `completed`. |
+| `advance` | optional `steps` (`0`–`10000`, default `1`) | While `playing`, move zero dates for `steps=0`, otherwise `max(1, ceil(steps * speed))` timeline dates; reaching the last date sets `completed`. |
 
 Invalid state transitions, such as `pause` before `start` or `advance` while
 paused, return HTTP 422 with `code="validation_error"`. A control response is
@@ -774,7 +774,7 @@ These endpoints call the documented CTA Bus Tracker v3 operations server-side:
 
 | Endpoint | Upstream operation | Documented parameters used |
 |---|---|---|
-| `/tracker/routes` | `getroutes` | ΓÇö |
+| `/tracker/routes` | `getroutes` | — |
 | `/tracker/vehicles` | `getvehicles` | `rt`, `tmres=s` |
 | `/tracker/directions` | `getdirections` | `rt` |
 | `/tracker/stops` | `getstops` | `rt` + `dir`, or `stpid` |
@@ -785,7 +785,7 @@ at `https://www.ctabustracker.com/bustime/api/v3` and cannot be redirected.
 `route` and `stop_id` accept repeated query values or a comma-separated value.
 Identifiers are validated and deduplicated; at most **10** `rt`, `stpid`, or
 `vid` identifiers may be sent in one upstream request. `top` is limited to
-1ΓÇô50. Invalid input returns HTTP 422 before any upstream call.
+1–50. Invalid input returns HTTP 422 before any upstream call.
 
 Every response uses a stable envelope with `source`, `status`, `fetched_at`,
 `source_timestamp`, `freshness`, `served_from_cache`, `cache_age_seconds`, and a
@@ -937,7 +937,7 @@ GET /api/v1/live-analytics/status?route=1&stop_id=123
 | Endpoint | Purpose | Required | Optional |
 |---|---|---|---|
 | `/live-analytics/overview` | Route-level live totals and route statuses, with optional prediction totals | `route` | `stop_id`, `top` |
-| `/live-analytics/routes` | Detailed active/delayed/freshness counts by requested route | `route` | ΓÇö |
+| `/live-analytics/routes` | Detailed active/delayed/freshness counts by requested route | `route` | — |
 | `/live-analytics/vehicles/distribution` | Active-vehicle shares plus real coordinates for map plotting | `route` | `limit` |
 | `/live-analytics/predictions` | Arrival/departure analytics by stop, route, and direction | `stop_id` | `route`, `top` |
 | `/live-analytics/status` | Health and freshness of the explicitly requested feeds | at least one of `route`, `stop_id` | the other identifier, `top` |
@@ -948,8 +948,8 @@ Query parameters:
 |---|---|---|
 | `route` | Repeated or comma-separated alphanumeric CTA route identifiers; at most 10 | required for overview/routes/distribution; optional elsewhere |
 | `stop_id` | Repeated or comma-separated numeric CTA stop identifiers; at most 10 | required for predictions; optional elsewhere |
-| `top` | CTA predictions-per-stop limit, 1ΓÇô50 | omitted, letting CTA apply its default |
-| `limit` | Maximum vehicle points returned by the distribution endpoint, 1ΓÇô1000 | 200 |
+| `top` | CTA predictions-per-stop limit, 1–50 | omitted, letting CTA apply its default |
+| `limit` | Maximum vehicle points returned by the distribution endpoint, 1–1000 | 200 |
 
 ### Live metric definitions
 
@@ -965,7 +965,7 @@ Query parameters:
 - `share_active_pct = 100 * route_active_vehicles / total_active_vehicles` over
   the selected routes. If no active vehicles exist, every share is `0.0`.
 - `arrival_prediction_count` uses CTA `typ=A`; `departure_prediction_count`
-  uses `typ=D`. ΓÇ£ApproachingΓÇ¥ statistics are limited to CTA arrival
+  uses `typ=D`. “Approaching” statistics are limited to CTA arrival
   predictions; no geographic proximity threshold is inferred.
 - `canceled_prediction_count` preserves the connector's documented CTA `dyn`
   17/18 rule.
