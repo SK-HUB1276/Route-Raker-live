@@ -62,7 +62,7 @@ export function HistoricalReplay() {
   useEffect(() => {
     if (session?.status !== 'playing' || !sessionId) return
     const timer = window.setInterval(() => {
-      void sendControl('advance', { steps: 1, speed: session.speed })
+      void sendControl('advance', { steps: 1 })
     }, Math.max(600, 1600 / (session.speed || 1)))
     return () => window.clearInterval(timer)
     // sendControl is intentionally excluded; the timer is rebuilt only when playback state changes.
