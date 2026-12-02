@@ -1,0 +1,439 @@
+{
+  "pipeline": "RouteRanker CTA reference preprocessing",
+  "specification": "RouteRanker Technical Specification v3.8 (11 November 2026)",
+  "generated_at_utc": "2026-11-25T13:08:34.110856+00:00",
+  "model_training_performed": false,
+  "frozen_target_window": {
+    "start": "2024-08-01",
+    "end": "2026-07-31"
+  },
+  "matched_analysis_window": {
+    "start": "2025-11-23",
+    "end": "2026-07-31"
+  },
+  "issue_time_assumption": "Assumed one-day reporting delay: target D may use rides through D-1 only. Lags are exact route/calendar-date lookups, never previous-row substitutions.",
+  "history_policy": {
+    "selected": "P2",
+    "reference": "P1",
+    "p2_rule": "Preserve all existing lags; fill only a missing 28-day lag with the mean of available 7/14/21-day lags; flag 1 original / 0 filled; withhold if no donor or any of 1/7/14/21-day lags is missing.",
+    "seasonal_fields_note": "seasonal_lag_observations and past_four_same_weekdays_mean are computed from original lags before any P2 fill."
+  },
+  "column_name_mapping": {
+    "lag_1d_boardings": "rides_1_day_before",
+    "lag_7d_boardings": "rides_7_days_before",
+    "lag_14d_boardings": "rides_14_days_before",
+    "lag_21d_boardings": "rides_21_days_before",
+    "lag_28d_boardings": "rides_28_days_before",
+    "seasonal_lag_observations": "available_same_weekday_observations",
+    "lag_28_available": "rides_28_days_before_available"
+  },
+  "ridership_source": {
+    "path": "D:\\springboard\\data\\raw\\ridership\\cta_ridership.csv",
+    "size_bytes": 33942850,
+    "sha256": "d61fd1b1c99571140a66f3ff98cf78968a489127ee122191c7433cf75321d09d",
+    "reference_sha256": "6a999ea344084036310a779886bc6a72de6bad24cbb696e90822c83a337e608a",
+    "sha256_matches_reference": false,
+    "raw_rows": 1127637,
+    "exact_duplicates_removed": 0,
+    "conflicting_rows_quarantined": 0,
+    "rows_available_for_history": 1127637,
+    "rows_after_reference_end": 7033,
+    "note": "Downloaded CSV is a newer source version; preprocessing freezes all target rows to 2024-08-01..2026-07-31 and excludes later rows from the reference experiment."
+  },
+  "gtfs_snapshots": {
+    "mdb-389-202511230128": {
+      "capture_date": "2025-11-23",
+      "applied_dates": [
+        "2025-11-23",
+        "2025-12-18"
+      ],
+      "bus_route_count": 123,
+      "active_trips": 443867,
+      "selected_route_day_rows": 2924,
+      "dates_without_active_service": [],
+      "route_days_with_incomplete_duration": 0,
+      "duration_table_reused": true,
+      "duration_table": "D:\\springboard\\data\\processed\\cta_v1\\intermediate\\trip_durations_mdb-389-202511230128.parquet"
+    },
+    "mdb-389-202512190112": {
+      "capture_date": "2025-12-19",
+      "applied_dates": [
+        "2025-12-19",
+        "2026-01-07"
+      ],
+      "bus_route_count": 123,
+      "active_trips": 328667,
+      "selected_route_day_rows": 2187,
+      "dates_without_active_service": [],
+      "route_days_with_incomplete_duration": 0,
+      "duration_table_reused": true,
+      "duration_table": "D:\\springboard\\data\\processed\\cta_v1\\intermediate\\trip_durations_mdb-389-202512190112.parquet"
+    },
+    "mdb-389-202601080131": {
+      "capture_date": "2026-01-08",
+      "applied_dates": [
+        "2026-01-08",
+        "2026-02-09"
+      ],
+      "bus_route_count": 123,
+      "active_trips": 565543,
+      "selected_route_day_rows": 3724,
+      "dates_without_active_service": [],
+      "route_days_with_incomplete_duration": 0,
+      "duration_table_reused": true,
+      "duration_table": "D:\\springboard\\data\\processed\\cta_v1\\intermediate\\trip_durations_mdb-389-202601080131.parquet"
+    },
+    "mdb-389-202602100132": {
+      "capture_date": "2026-02-10",
+      "applied_dates": [
+        "2026-02-10",
+        "2026-03-25"
+      ],
+      "bus_route_count": 123,
+      "active_trips": 762179,
+      "selected_route_day_rows": 5010,
+      "dates_without_active_service": [],
+      "route_days_with_incomplete_duration": 0,
+      "duration_table_reused": true,
+      "duration_table": "D:\\springboard\\data\\processed\\cta_v1\\intermediate\\trip_durations_mdb-389-202602100132.parquet"
+    },
+    "mdb-389-202603260020": {
+      "capture_date": "2026-03-26",
+      "applied_dates": [
+        "2026-03-26",
+        "2026-04-23"
+      ],
+      "bus_route_count": 123,
+      "active_trips": 500443,
+      "selected_route_day_rows": 3299,
+      "dates_without_active_service": [],
+      "route_days_with_incomplete_duration": 0,
+      "duration_table_reused": true,
+      "duration_table": "D:\\springboard\\data\\processed\\cta_v1\\intermediate\\trip_durations_mdb-389-202603260020.parquet"
+    },
+    "mdb-389-202604240144": {
+      "capture_date": "2026-04-24",
+      "applied_dates": [
+        "2026-04-24",
+        "2026-05-29"
+      ],
+      "bus_route_count": 123,
+      "active_trips": 613180,
+      "selected_route_day_rows": 4057,
+      "dates_without_active_service": [],
+      "route_days_with_incomplete_duration": 0,
+      "duration_table_reused": true,
+      "duration_table": "D:\\springboard\\data\\processed\\cta_v1\\intermediate\\trip_durations_mdb-389-202604240144.parquet"
+    },
+    "mdb-389-202605300003": {
+      "capture_date": "2026-05-30",
+      "applied_dates": [
+        "2026-05-30",
+        "2026-07-10"
+      ],
+      "bus_route_count": 125,
+      "active_trips": 713175,
+      "selected_route_day_rows": 4782,
+      "dates_without_active_service": [],
+      "route_days_with_incomplete_duration": 0,
+      "duration_table_reused": true,
+      "duration_table": "D:\\springboard\\data\\processed\\cta_v1\\intermediate\\trip_durations_mdb-389-202605300003.parquet"
+    },
+    "mdb-389-202607110020": {
+      "capture_date": "2026-07-11",
+      "applied_dates": [
+        "2026-07-11",
+        "2026-07-31"
+      ],
+      "bus_route_count": 125,
+      "active_trips": 360054,
+      "selected_route_day_rows": 2415,
+      "dates_without_active_service": [],
+      "route_days_with_incomplete_duration": 0,
+      "duration_table_reused": true,
+      "duration_table": "D:\\springboard\\data\\processed\\cta_v1\\intermediate\\trip_durations_mdb-389-202607110020.parquet"
+    }
+  },
+  "schedule_provenance_note": "One selected snapshot per date by captured date on or before the service date; overlapping snapshots are not added and older snapshots are not used per-route.",
+  "row_counts": {
+    "demand_target_rows": 83997,
+    "demand_splits": {
+      "train": 63143,
+      "validation": 10246,
+      "test": 10608
+    },
+    "demand_p1_eligible": 78434,
+    "demand_p2_eligible": 78699,
+    "selected_schedule_rows": 28398,
+    "matched_rows": 28374,
+    "matched_splits": {
+      "train": 14501,
+      "validation": 6859,
+      "test": 7014
+    },
+    "matched_p1_eligible": 26479,
+    "matched_p2_eligible": 26567,
+    "rides_without_selected_service": 424,
+    "selected_service_without_rides": 24
+  },
+  "outputs": {
+    "daily_forecasting_features_p1.csv": {
+      "path": "D:\\springboard\\data\\processed\\cta_v1\\daily_forecasting_features_p1.csv",
+      "rows": 78434,
+      "columns": [
+        "route",
+        "date",
+        "daytype",
+        "rides",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "is_sunday_holiday_daytype",
+        "lag_1d_boardings",
+        "lag_7d_boardings",
+        "lag_14d_boardings",
+        "lag_21d_boardings",
+        "lag_28d_boardings",
+        "seasonal_lag_observations",
+        "past_four_same_weekdays_mean",
+        "split"
+      ],
+      "sha256": "7699ea26d231483594dc17a2f2cd480a1b945072202374045b355f9d0fc7cd27"
+    },
+    "daily_forecasting_features_p2.csv": {
+      "path": "D:\\springboard\\data\\processed\\cta_v1\\daily_forecasting_features_p2.csv",
+      "rows": 78699,
+      "columns": [
+        "route",
+        "date",
+        "daytype",
+        "rides",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "is_sunday_holiday_daytype",
+        "lag_1d_boardings",
+        "lag_7d_boardings",
+        "lag_14d_boardings",
+        "lag_21d_boardings",
+        "lag_28d_boardings",
+        "seasonal_lag_observations",
+        "past_four_same_weekdays_mean",
+        "split",
+        "lag_28_available"
+      ],
+      "sha256": "7a40b8034eb34105c7bcf53397d8e9025cac98c7f6dc3a17f2c5bffc8964182d"
+    },
+    "forecast_eligibility_detail_demand.csv": {
+      "path": "D:\\springboard\\data\\processed\\cta_v1\\forecast_eligibility_detail_demand.csv",
+      "rows": 83997,
+      "columns": [
+        "route",
+        "date",
+        "daytype",
+        "rides",
+        "split",
+        "lag_1d_boardings",
+        "lag_7d_boardings",
+        "lag_14d_boardings",
+        "lag_21d_boardings",
+        "lag_28d_boardings",
+        "seasonal_lag_observations",
+        "past_four_same_weekdays_mean",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "is_sunday_holiday_daytype",
+        "lag_28d_original",
+        "p1_eligible",
+        "p1_withhold_reason",
+        "p2_eligible",
+        "p2_withhold_reason",
+        "p2_lag_28d_used",
+        "lag_28_available"
+      ],
+      "sha256": "3412e374c88095359c603fe790a9978aec51436b8b58b2fa946c46be66bad4bd"
+    },
+    "expanded_scheduled_route_day_service.csv": {
+      "path": "D:\\springboard\\data\\processed\\cta_v1\\expanded_scheduled_route_day_service.csv",
+      "rows": 28398,
+      "columns": [
+        "route",
+        "service_date",
+        "scheduled_trips",
+        "scheduled_service_hours",
+        "duration_complete",
+        "source_snapshot",
+        "archive_available_from"
+      ],
+      "sha256": "2cf9bfbf10fedd8b6280577a4a899e647ce9011b367638bbee0155eb77654ff8"
+    },
+    "expanded_matched_utilization.csv": {
+      "path": "D:\\springboard\\data\\processed\\cta_v1\\expanded_matched_utilization.csv",
+      "rows": 28374,
+      "columns": [
+        "route",
+        "date",
+        "daytype",
+        "rides",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "is_sunday_holiday_daytype",
+        "lag_1d_boardings",
+        "lag_7d_boardings",
+        "lag_14d_boardings",
+        "lag_21d_boardings",
+        "lag_28d_boardings",
+        "seasonal_lag_observations",
+        "past_four_same_weekdays_mean",
+        "split",
+        "service_date",
+        "scheduled_trips",
+        "scheduled_service_hours",
+        "duration_complete",
+        "source_snapshot",
+        "archive_available_from",
+        "rides_per_scheduled_trip",
+        "rides_per_scheduled_hour"
+      ],
+      "sha256": "ca50fba80ff6fd0b99cc7daee8d415a3a2fcf66208363f1e850ab2f41b5f15b7"
+    },
+    "expanded_demand_service_features_p1.csv": {
+      "path": "D:\\springboard\\data\\processed\\cta_v1\\expanded_demand_service_features_p1.csv",
+      "rows": 26479,
+      "columns": [
+        "route",
+        "date",
+        "daytype",
+        "rides",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "is_sunday_holiday_daytype",
+        "lag_1d_boardings",
+        "lag_7d_boardings",
+        "lag_14d_boardings",
+        "lag_21d_boardings",
+        "lag_28d_boardings",
+        "seasonal_lag_observations",
+        "past_four_same_weekdays_mean",
+        "split",
+        "service_date",
+        "scheduled_trips",
+        "scheduled_service_hours",
+        "duration_complete",
+        "source_snapshot",
+        "archive_available_from"
+      ],
+      "sha256": "371567b611cd518a21d9f5156c17bfaf8f879cf8d743999f7ea3ffcc6234af16"
+    },
+    "expanded_demand_service_features_p2.csv": {
+      "path": "D:\\springboard\\data\\processed\\cta_v1\\expanded_demand_service_features_p2.csv",
+      "rows": 26567,
+      "columns": [
+        "route",
+        "date",
+        "daytype",
+        "rides",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "is_sunday_holiday_daytype",
+        "lag_1d_boardings",
+        "lag_7d_boardings",
+        "lag_14d_boardings",
+        "lag_21d_boardings",
+        "lag_28d_boardings",
+        "seasonal_lag_observations",
+        "past_four_same_weekdays_mean",
+        "split",
+        "service_date",
+        "scheduled_trips",
+        "scheduled_service_hours",
+        "duration_complete",
+        "source_snapshot",
+        "archive_available_from",
+        "lag_28_available"
+      ],
+      "sha256": "130ef1382737722436cb8db855ae8939ff9f44b19257ea875757c8079f860d9a"
+    },
+    "forecast_eligibility_detail_matched.csv": {
+      "path": "D:\\springboard\\data\\processed\\cta_v1\\forecast_eligibility_detail_matched.csv",
+      "rows": 28374,
+      "columns": [
+        "route",
+        "date",
+        "daytype",
+        "rides",
+        "split",
+        "lag_1d_boardings",
+        "lag_7d_boardings",
+        "lag_14d_boardings",
+        "lag_21d_boardings",
+        "lag_28d_boardings",
+        "seasonal_lag_observations",
+        "past_four_same_weekdays_mean",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "is_sunday_holiday_daytype",
+        "service_date",
+        "scheduled_trips",
+        "scheduled_service_hours",
+        "duration_complete",
+        "source_snapshot",
+        "archive_available_from",
+        "lag_28d_original",
+        "p1_eligible",
+        "p1_withhold_reason",
+        "p2_eligible",
+        "p2_withhold_reason",
+        "p2_lag_28d_used",
+        "lag_28_available"
+      ],
+      "sha256": "4129916492313bc3b86137a64ce1c598d4b2533163ca6df35a503c7b6be50db9"
+    },
+    "expanded_ridership_without_schedule.csv": {
+      "path": "D:\\springboard\\data\\processed\\cta_v1\\expanded_ridership_without_schedule.csv",
+      "rows": 424,
+      "columns": [
+        "route",
+        "date",
+        "daytype",
+        "rides",
+        "source_snapshot",
+        "archive_available_from",
+        "unmatched_reason"
+      ],
+      "sha256": "0753092408965c66e3c5ac05990ea1b30a68717b994111671c5e7b8608c88d6e"
+    },
+    "expanded_schedule_without_ridership.csv": {
+      "path": "D:\\springboard\\data\\processed\\cta_v1\\expanded_schedule_without_ridership.csv",
+      "rows": 24,
+      "columns": [
+        "route",
+        "service_date",
+        "scheduled_trips",
+        "scheduled_service_hours",
+        "duration_complete",
+        "source_snapshot",
+        "archive_available_from",
+        "daytype",
+        "rides",
+        "unmatched_reason"
+      ],
+      "sha256": "4a723d05810c3a7c47defde477a9cb79234f3ab56e866bc33d43bae2c9576e9f"
+    }
+  },
+  "intermediate_trip_duration_cache": {
+    "mdb-389-202511230128": "69053782:4a34e0c78a12d797ae5b3f5075005e91db8b6e6715eda9b146fa3946b1136964",
+    "mdb-389-202512190112": "100125733:1d49526cbce5bf3188cad4524cafdae581e3ad6a4920d256d4577a51e3c3bb4d",
+    "mdb-389-202601080131": "50436962:41cc4ddabefed327cd0093ba9f707f8ce9f2fd39405d95abdffb8a4702099156",
+    "mdb-389-202602100132": "49900671:a2115731f779a6c12d27ed72d45027d5a5c213ad99945da10452994a451d281c",
+    "mdb-389-202603260020": "99398559:57715a5a369542ec95dcfe6b1f519e9c37dbf8032801912eb88379cccbcf9aba",
+    "mdb-389-202604240144": "50957347:b3e31c8fb050b9a3d32d7851e2d8b5c4a0fb39776ba1574f85fecd4f65cd8502",
+    "mdb-389-202605300003": "98307739:3253ed0b0e19ced092c97d800acb07a7ae9df2bcfb593039e170c684639773d5",
+    "mdb-389-202607110020": "67896351:cf14e64fa93bb3f5bed661c70d5834beb0be98a677f0b3e3487343bf42a76aa0"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "contract_version": "cta_v38_ml_v1",
+  "target": "rides",
+  "grain": "route / calendar date",
+  "horizon": "one day ahead, rolling daily replay",
+  "issue_time": "start of target date with assumed one-day reporting delay",
+  "reporting_delay_days": 1,
+  "selected_policy": "P2",
+  "comparison_policy": "P1",
+  "demand_features_p2": [
+    "route",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "lag_1d_boardings",
+    "lag_7d_boardings",
+    "lag_14d_boardings",
+    "lag_21d_boardings",
+    "lag_28d_boardings",
+    "seasonal_lag_observations",
+    "past_four_same_weekdays_mean",
+    "lag_28_available"
+  ],
+  "demand_features_p1": [
+    "route",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "lag_1d_boardings",
+    "lag_7d_boardings",
+    "lag_14d_boardings",
+    "lag_21d_boardings",
+    "lag_28d_boardings",
+    "seasonal_lag_observations",
+    "past_four_same_weekdays_mean"
+  ],
+  "service_features_p2": [
+    "route",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "lag_1d_boardings",
+    "lag_7d_boardings",
+    "lag_14d_boardings",
+    "lag_21d_boardings",
+    "lag_28d_boardings",
+    "seasonal_lag_observations",
+    "past_four_same_weekdays_mean",
+    "lag_28_available",
+    "scheduled_trips",
+    "scheduled_service_hours"
+  ],
+  "service_features_p1": [
+    "route",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "lag_1d_boardings",
+    "lag_7d_boardings",
+    "lag_14d_boardings",
+    "lag_21d_boardings",
+    "lag_28d_boardings",
+    "seasonal_lag_observations",
+    "past_four_same_weekdays_mean",
+    "scheduled_trips",
+    "scheduled_service_hours"
+  ],
+  "categorical_encoding": {
+    "route": "OneHotEncoder(handle_unknown='ignore', sparse_output=False), fit on training rows only"
+  },
+  "numeric_preprocessing": "StandardScaler fit on training rows only inside each pipeline",
+  "nonnegative_prediction_floor": true,
+  "missing_history_policy": "P2: preserve original lags; fill missing 28-day lag from mean of available 7/14/21-day lags; flag 1 original / 0 filled; withhold when no donor or any 1/7/14/21-day lag is missing",
+  "schedule_rule": "exact route/service-date match from one selected snapshot history; no imputed schedule values",
+  "excluded_from_predictors": [
+    "daytype",
+    "is_sunday_holiday_daytype",
+    "date",
+    "service_date",
+    "split",
+    "source_snapshot",
+    "archive_available_from",
+    "duration_complete",
+    "rides_per_scheduled_trip",
+    "rides_per_scheduled_hour",
+    "same_day_rides"
+  ],
+  "status_values": [
+    "forecast",
+    "withheld: missing history",
+    "withheld: missing schedule",
+    "unavailable metric"
+  ],
+  "unknown_route_handling": "one-hot encoder ignores unseen routes; lag and schedule rules still apply",
+  "artifact_dependencies": {
+    "sklearn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "python": "3.15.2"
+  }
+}
