@@ -1,0 +1,17 @@
+{
+  "validation_type": "cta_modeling_outputs",
+  "generated_at_utc": "2026-11-25T13:50:27.743123+00:00",
+  "model_training_present": true,
+  "selected_serving_method": "p2_rf_demand",
+  "source_hash_mismatch_documented": true,
+  "frozen_preprocessing_unchanged": true,
+  "checks": {
+    "required_outputs": 17,
+    "reported_outputs": 26,
+    "frozen_outputs_checked": 10,
+    "methods_validated": 12,
+    "prediction_rows_recomputed": 166476
+  },
+  "issues": [],
+  "passed": true
+}
